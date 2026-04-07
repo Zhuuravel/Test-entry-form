@@ -1,0 +1,17 @@
+.container {
+  max-height: var(--container-max-height);
+  width: var(--container-width);
+  padding: var(--container-padding);
+  border-radius: var(--border-radius);
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  row-gap: 24px;
+  box-sizing: border-box;
+}
+
+.containerSuccess {
+  position: relative;
+  padding: 72px 80px 56px;
+  text-align: center;
+}

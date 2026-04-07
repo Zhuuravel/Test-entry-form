@@ -1,0 +1,17 @@
+.title {
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-large);
+  font-weight: var(--font-weight-bold);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  row-gap: 24px;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  column-gap: 16px;
+}

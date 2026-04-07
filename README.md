@@ -1,73 +1,79 @@
-# React + TypeScript + Vite
+# Test Entry form App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Небольшое SPA-приложение на React для оформления записи через многошаговую форму.
 
-Currently, two official plugins are available:
+## Описание
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+В приложении реализованы 2 страницы:
 
-## React Compiler
+- **Страница с формой** (`FormPage`)
+- **Страница успеха** (`SuccessPage`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Описание проекта
 
-## Expanding the ESLint configuration
+Проект представляет собой пользовательскую форму записи, разбитую на несколько шагов.  
+В приложении реализован выбор даты и времени приема, базовая валидация обязательных полей, отображение текущего шага и переход на страницу успешного завершения с сохранением состояния в стейт-менеджер после корректного заполнения формы.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Реализованный функционал
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- двухшаговая форма записи
+- индикатор прогресса по шагам
+- кастомный селектор даты
+- выбор времени через radio-группу
+- валидация обязательных полей
+- отображение ошибок только после попытки отправки формы
+- переход на страницу успешного завершения после заполнения формы
+- сохранение данных формы в стейт-менеджере
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Стек
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- React
+- TypeScript
+- Vite
+- React Router DOM
+- CSS Modules
+- SCSS
+- Redux Toolkit
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Проект можно развивать дальше в следующих направлениях:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- реализовать отправку данных на сервер
+- формат данных для выбора даты и времени написать в соответствии с backendом
+- добавить сохранение данных между шагами формы
+- реализовать полноценную работу кнопки «Назад»
+- подключить отправку данных на backend
+- добавить более расширенную валидацию полей
+- реализовать адаптивную верстку под мобильные устройства
+- покрыть ключевые пользовательские сценарии тестами
+- вынести общую логику формы в отдельные хуки
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Шрифты
+
+В макетах используются шрифты семейства Golos https://www.paratype.ru/fonts/pt/golos-text
+
+## Макеты
+
+[Макеты в Figma](https://www.figma.com/design/5NtgXkEJezGpllycpBfAkL/%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B4%D0%BB%D1%8F-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%D0%B0?node-id=1-9199&t=iKkehfYZqdRANDns-0)
+
+## Запуск проекта
+
+Установка зависимостей:
+
+```bash
+npm install
+
+## Установка зависимостей
+
+### `npm install`
+
+## Запуск проекта
+
+### `npm start`
+
+## После запуска приложение будет доступно по адресу:
+
+[http://localhost:5173](http://localhost:5173)
+
+## Сборка проекта
+
+### `npm run build`

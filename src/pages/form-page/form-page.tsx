@@ -3,9 +3,12 @@ import {Button, Container, DateSelect, FormProgress, TimePicker} from "../../com
 import {COLOR_THEMES, dateOptions, PATHS_FOR_PAGES, timeOptions} from "../../const";
 import styles from './form-page.module.css';
 import {useNavigate} from "react-router-dom";
+import {useAppDispatch} from "../../store/hooks.ts";
+import {setFormData} from "../../store/formSlice.ts";
 
 export const FormPage = () => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const [time, setTime] = useState('');
   const [date, setDate] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -29,7 +32,7 @@ export const FormPage = () => {
       date,
       time,
     };
-    console.log(formData);
+    dispatch(setFormData(formData));
     navigate(PATHS_FOR_PAGES.SUCCESS);
   };
 
